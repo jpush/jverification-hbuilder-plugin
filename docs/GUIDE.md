@@ -62,14 +62,16 @@ Android、iOS、HarmonyOS 的 SDK 接口和 UI 字段并不完全一致，不要
 
 ### 4.1 原生依赖
 
+插件在 `utssdk/app-android/config.json` 的 `project.repositories` 中配置了[极光官方 Maven 仓库](https://docs.jiguang.cn/jverification/client/android_guide)。升级后请重新制作 Android 自定义基座。使用离线打包工程时，请在宿主的 Gradle 依赖仓库中添加 `https://maven.jiguang.cn/nexus/content/repositories/releases/`。
+
 插件自动加入以下 Maven 依赖，不携带本地 JAR 或 SO：
 
 ```text
-cn.jiguang.sdk:jverification:3.4.8
-cn.jiguang.sdk:jcore:5.4.9
+cn.jiguang.sdk:jverification:3.5.1
+cn.jiguang.sdk:jcore:5.6.0
 ```
 
-JVerification 的 Maven POM 对 JCore 使用开放版本范围，插件显式锁定 JCore 5.4.9，避免构建结果随远端依赖变化。
+JVerification 的 Maven POM 对 JCore 使用开放版本范围，插件显式声明 JCore 5.6.0。若宿主还集成了其他极光插件，请核对 Gradle 最终解析的 JCore 版本。
 
 ### 4.2 配置 AppKey
 
@@ -122,9 +124,29 @@ AppKey: 1b5965ba23557bcf384e0b08
 
 若环境未配置，UTS 编译器可能在 `import ... from 'cn.jiguang.*'` 处报 Error 18“找不到名称 `cn`”。这是第三方 Maven 类型尚未被解析，不应把官方 UTS 默认导入改成命名导入。
 
+#### HBuilderX 5.15 本地编译找不到 3.5.1 时
+
+如果 Gradle 报 `Could not find cn.jiguang.sdk:jverification:3.5.1`，先检查 HBuilderX 生成的临时工程。5.15 本地编译时可能只把自定义仓库写入 `build.gradle`，而 `settings.gradle` 使用 `PREFER_SETTINGS`，导致 Gradle 忽略极光仓库。
+
+遇到上述情况，可将以下脚本保存到 Gradle 用户目录下的 `init.d/jg-jverification.gradle`（默认用户目录为 `~/.gradle`），再重新编译。脚本仅为 HBuilderX 生成的认证插件临时工程补充极光依赖仓库。如果新版 HBuilderX 已把仓库加入 `settings.gradle`，可删除该脚本。
+
+```groovy
+settingsEvaluated { settings ->
+    def dir = settings.settingsDir
+    if (dir.name.startsWith('jg-jverification_') &&
+        dir.parentFile.name == 'gradle' &&
+        dir.parentFile.parentFile?.name == '.uts-development-android') {
+        settings.dependencyResolutionManagement.repositories.maven {
+            url = 'https://maven.jiguang.cn/nexus/content/repositories/releases/'
+            content { includeGroup 'cn.jiguang.sdk' }
+        }
+    }
+}
+```
+
 ### 4.4 ABI
 
-当前 JCore 5.4.9 只提供 `arm64-v8a/libjutils.so`，插件只声明 `arm64-v8a`。不要额外开启 `armeabi-v7a`、`x86` 或 `x86_64`；升级 JCore 后必须重新验证整包，再决定是否扩大 ABI。
+当前 JCore 5.6.0 只提供 `arm64-v8a/libjutils.so`，插件只声明 `arm64-v8a`。不要额外开启 `armeabi-v7a`、`x86` 或 `x86_64`；升级 JCore 后必须重新验证整包，再决定是否扩大 ABI。
 
 ### 4.5 初始化
 

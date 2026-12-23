@@ -14,7 +14,7 @@
 
 | 平台 | SDK 集成方式 | 当前版本 |
 | --- | --- | --- |
-| Android | Gradle/Maven 远程依赖 | `cn.jiguang.sdk:jverification:3.4.8`、`cn.jiguang.sdk:jcore:5.4.9` |
+| Android | Gradle/Maven 远程依赖 | `cn.jiguang.sdk:jverification:3.5.1`、`cn.jiguang.sdk:jcore:5.6.0` |
 | iOS | 本插件提供 JVerification 与运营商库，同级 `jg-jcore` 提供唯一的共享 JCore；授权页 UI 资源由宿主提供 | JVerification `3.4.7`、JCore `5.5.0` |
 | HarmonyOS | ohpm 远程依赖 | `@jg/verify@1.2.0` |
 

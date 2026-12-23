@@ -381,7 +381,7 @@ function applyPrivacyCheckDialogCustomViews(
     if (view != null) {
       const layoutParams = customViewLayoutParams(entry, context)
       if (entry.getBoolean('belowPrivacyText', true)) {
-        // Android SDK 3.4.8 的二次弹窗协议文本 View ID；与官方 Demo 的布局方式保持一致。
+        // 将自定义控件放在二次弹窗的协议文本下方。
         layoutParams.addRule(RelativeLayout.BELOW, PRIVACY_CHECK_DIALOG_TEXT_VIEW_ID)
       }
       view.setLayoutParams(layoutParams)

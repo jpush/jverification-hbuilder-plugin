@@ -1,7 +1,7 @@
 {
   "id": "jg-jverification",
   "displayName": "极光认证 UTS 插件",
-  "version": "3.4.8-uts.1",
+  "version": "3.5.1-uts.1",
   "description": "极光认证 JVerification UTS 插件，支持 uni-app 和 uni-app x。",
   "keywords": [
     "jverification",
